@@ -30,6 +30,11 @@ jobs:
           USE_IN_MEMORY_QDRANT: "true"
         run: pytest tests/ -v
 
+      - name: Generate sample policy PDFs
+        env:
+          PYTHONPATH: .
+        run: python scripts/generate_sample_pdfs.py
+
       - name: Run evaluation harness
         env:
           PYTHONPATH: .
