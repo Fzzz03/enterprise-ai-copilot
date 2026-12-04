@@ -71,6 +71,12 @@ def create_payout_ticket(
     justification: str,
     human_approved: bool = False,
 ) -> dict[str, Any]:
+    if not CLAIM_ID_PATTERN.match(claim_id):
+        return {
+            "status": "REJECTED",
+            "message": "Invalid claim_id format. Expected CLM-XXXX.",
+        }
+
     if not human_approved:
         return {
             "status": "BLOCKED_AWAITING_HUMAN_APPROVAL",
@@ -111,3 +117,4 @@ def create_payout_ticket(
         "claim_id": claim_id,
         "approved_amount_inr": approved_amount_inr,
     }
+
